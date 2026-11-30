@@ -4,27 +4,19 @@
 const CONFIG = {
   // Número de WhatsApp en formato internacional, sin "+", espacios ni guiones.
   // Ejemplo Argentina (San Juan): 549264XXXXXXX
-  whatsapp: "5492640000000",
-  whatsappDisplay: "+54 9 264 000-0000",
-  email: "contacto@escribaniamartineztorcivia.com.ar",
-  linkedin: "https://www.linkedin.com/",
-  address: "San Juan, Argentina",
+  whatsapp: "5492645054911",
+  whatsappDisplay: "+54 9 2645 05-4911",
+  address: "Jujuy 599 Sur, esquina Gral. Paz — San Juan",
 };
+
+const whatsappUrl = (text = "") =>
+  `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 /* ---------- Enlaces dinámicos ---------- */
 document.querySelectorAll("[data-whatsapp]").forEach((el) => {
-  const text = encodeURIComponent(el.dataset.whatsapp || "");
-  el.href = `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${text}` : ""}`;
+  el.href = whatsappUrl(el.dataset.whatsapp);
   el.target = "_blank";
   el.rel = "noopener";
-});
-
-document.querySelectorAll("[data-mailto]").forEach((el) => {
-  el.href = `mailto:${CONFIG.email}`;
-});
-
-document.querySelectorAll("[data-linkedin]").forEach((el) => {
-  el.href = CONFIG.linkedin;
 });
 
 document.querySelectorAll("[data-fill]").forEach((el) => {
@@ -134,27 +126,23 @@ const errorBox = form.querySelector(".form-error");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const nombre = form.nombre.value.trim();
-  const email = form.email.value.trim();
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
   form.nombre.setAttribute("aria-invalid", String(!nombre));
-  form.email.setAttribute("aria-invalid", String(!emailOk));
 
-  if (!nombre || !emailOk) {
+  if (!nombre) {
     errorBox.hidden = false;
-    (!nombre ? form.nombre : form.email).focus();
+    form.nombre.focus();
     return;
   }
   errorBox.hidden = true;
 
-  const subject = `Quiero participar — Asociación Voces (${form.eje.value})`;
-  const body = [
-    `Nombre: ${nombre}`,
-    `Correo: ${email}`,
+  const aporte = form.mensaje.value.trim();
+  const text = [
+    `Hola, soy ${nombre}. Quiero sumarme a los debates y talleres de Asociación Voces.`,
     `Eje de interés: ${form.eje.value}`,
-    "",
-    form.mensaje.value.trim(),
-  ].join("\n");
+    aporte ? `Me gustaría aportar desde: ${aporte}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.open(whatsappUrl(text), "_blank", "noopener");
 });
