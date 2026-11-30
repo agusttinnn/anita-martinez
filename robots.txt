@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agusttinnn.github.io/anita-martinez/sitemap.xml
