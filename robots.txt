@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anamartineztorcivia.com/sitemap.xml
+Sitemap: https://agusttinnn.github.io/anita-martinez/sitemap.xml
+# Dominio propio (pendiente):
+# Sitemap: https://anamartineztorcivia.com/sitemap.xml
