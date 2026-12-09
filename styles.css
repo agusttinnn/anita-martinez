@@ -7,8 +7,9 @@
 
 :root {
   /* Color: rojo del logo + neutros. Nada más. */
-  --red: #e5241f;       /* rojo del logo — fondos, líneas, texto grande */
-  --red-ink: #c81d19;   /* rojo para texto chico y hover (AA sobre blanco y gris) */
+  --red: #7d1d21;       /* bordó del sello de lacre — fondos, líneas, acentos sobre fondo claro */
+  --red-ink: #6b191d;   /* bordó un poco más oscuro — hover y texto chico */
+  --gold: #c9a24f;      /* dorado del sello — acentos sobre fondos oscuros */
   --ink: #2b2b2b;       /* texto principal y fondos oscuros */
   --grey: #616161;      /* gris del logo — texto secundario */
   --line: #e2e2e2;      /* filetes y bordes */
@@ -282,12 +283,12 @@ p { margin: 0 0 1em; }
 }
 .quick-card:first-child { padding-left: 0; }
 .quick-card + .quick-card { border-left: 1px solid rgba(255, 255, 255, 0.14); }
-.quick-card:hover h2 { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.quick-num { font-size: 0.9rem; font-weight: 700; color: var(--red); letter-spacing: 0.1em; }
+.quick-card:hover h2 { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.quick-num { font-size: 0.9rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; }
 .quick-card h2 { color: var(--white); font-size: 1.5rem; margin: 0.6rem 0 0.5rem; }
 .quick-card p { font-size: 0.98rem; flex: 1; }
 .quick-link { font-weight: 500; color: var(--white); font-size: 0.95rem; }
-.quick-link span { display: inline-block; color: var(--red); transition: transform 0.2s; }
+.quick-link span { display: inline-block; color: var(--gold); transition: transform 0.2s; }
 .quick-card:hover .quick-link span { transform: translateX(5px); }
 
 /* ---------- Secciones ---------- */
@@ -349,8 +350,8 @@ p { margin: 0 0 1em; }
   align-self: flex-start;
   font-weight: 500;
   font-size: 0.95rem;
-  color: var(--white);
-  background: var(--red);
+  color: var(--ink);
+  background: var(--gold);
   padding: 0.2rem 0.8rem;
   border-radius: var(--radius-pill);
   margin-bottom: 1.25rem;
@@ -514,7 +515,7 @@ p { margin: 0 0 1em; }
 .footer-slogan { margin: 0; color: var(--white); font-weight: 500; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .site-footer a { color: #d0d0d0; text-decoration: none; }
-.site-footer a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .footer-bottom { padding-top: 1.5rem; font-size: 0.88rem; }
 .footer-bottom p { margin: 0; }
 .photo-credit { margin-top: 0.4rem !important; font-size: 0.78rem; opacity: 0.8; }
