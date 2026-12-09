@@ -26,6 +26,53 @@ document.querySelectorAll("[data-fill]").forEach((el) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* ---------- Carrusel de fotos de la portada ---------- */
+(() => {
+  const root = document.querySelector("[data-hero-slides]");
+  if (!root) return;
+  const slides = [...root.querySelectorAll(".hero-slide")];
+  const caption = document.querySelector("[data-hero-caption]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (slides.length < 2 || reduceMotion) return;
+
+  // Cargar las demás fotos después de que la página terminó de cargar.
+  const loadRest = () =>
+    slides.forEach((s) => {
+      const img = s.querySelector("img[data-src]");
+      if (img) {
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      }
+    });
+  if (document.readyState === "complete") loadRest();
+  else window.addEventListener("load", loadRest, { once: true });
+
+  let current = 0;
+  const show = (i) => {
+    const img = slides[i].querySelector("img");
+    if (!img.complete || !img.naturalWidth) return false; // todavía no cargó: saltear este turno
+    slides[current].classList.remove("is-active");
+    slides[i].classList.add("is-active");
+    current = i;
+    if (caption) {
+      caption.style.opacity = "0";
+      setTimeout(() => {
+        caption.textContent = slides[i].dataset.place;
+        caption.style.opacity = "1";
+      }, 600);
+    }
+    return true;
+  };
+
+  setInterval(() => {
+    if (document.hidden) return;
+    let next = (current + 1) % slides.length;
+    for (let tries = 0; tries < slides.length - 1 && !show(next); tries++) {
+      next = (next + 1) % slides.length;
+    }
+  }, 6000);
+})();
+
 /* ---------- Encabezado al hacer scroll ---------- */
 const header = document.querySelector(".site-header");
 const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);

@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <meta name="theme-color" content="#ffffff" />
@@ -92,8 +92,25 @@
 
     <!-- ============ INICIO / HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Foto: "Cordillera de Los Andes desde El Leoncito", Hernan Gabriel Alvarez Guerra, CC BY-SA 4.0 (Wikimedia Commons) -->
-      <img class="hero-photo" src="img/andes-el-leoncito.jpg" alt="La Cordillera de los Andes nevada vista desde El Leoncito, San Juan, bajo un cielo azul" fetchpriority="high" />
+      <!-- Carrusel de fotos de los departamentos de San Juan (Wikimedia Commons; créditos en el pie).
+           La primera carga de inmediato; las demás se cargan con main.js (data-src). -->
+      <div class="hero-slides" data-hero-slides>
+        <figure class="hero-slide is-active" data-place="El Leoncito · Calingasta">
+          <img class="hero-photo" src="img/andes-el-leoncito.jpg" alt="La Cordillera de los Andes nevada vista desde El Leoncito, Calingasta, San Juan" fetchpriority="high" />
+        </figure>
+        <figure class="hero-slide" data-place="Ischigualasto · Valle Fértil">
+          <img class="hero-photo" data-src="img/hero-valle-fertil.jpg" alt="Formación El Hongo y paredones rojos en Ischigualasto, Valle Fértil, San Juan" style="object-position: center 55%" />
+        </figure>
+        <figure class="hero-slide" data-place="Dique de Ullum · Ullum">
+          <img class="hero-photo" data-src="img/hero-ullum.jpg" alt="El dique de Ullum y los cerros que lo rodean, San Juan" style="object-position: center 45%" />
+        </figure>
+        <figure class="hero-slide" data-place="Valle de Zonda · Zonda">
+          <img class="hero-photo" data-src="img/hero-zonda.jpg" alt="Campos verdes y montañas en el Valle de Zonda, San Juan" style="object-position: center 60%" />
+        </figure>
+        <figure class="hero-slide" data-place="Cuesta del Viento · Iglesia">
+          <img class="hero-photo" data-src="img/hero-iglesia.jpg" alt="Camino de montaña en la Cuesta del Viento, Iglesia, San Juan" style="object-position: center 50%" />
+        </figure>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-content">
@@ -104,6 +121,7 @@
           <a href="#voces" class="btn btn-ghost">Conocer Asociación Voces</a>
         </div>
       </div>
+      <p class="hero-caption" data-hero-caption>El Leoncito · Calingasta</p>
     </section>
 
     <!-- Accesos directos -->
@@ -439,10 +457,16 @@
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year"></span> Escribanía Martínez Torcivia &amp; Asoc. · San Juan, Argentina</p>
-      <p class="photo-credit">Foto de portada: <a href="https://commons.wikimedia.org/wiki/File:Cordillera_de_Los_Andes_desde_El_Leoncito.jpg" target="_blank" rel="noopener">Cordillera de Los Andes desde El Leoncito</a>, Hernan Gabriel Alvarez Guerra · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+      <p class="photo-credit">Fotos de portada (Wikimedia Commons):
+        <a href="https://commons.wikimedia.org/wiki/File:Cordillera_de_Los_Andes_desde_El_Leoncito.jpg" target="_blank" rel="noopener">El Leoncito</a>, Hernan Gabriel Alvarez Guerra, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:A_-_Valle_de_la_Luna,_el_hongo,_San_Juan,_Argentina.jpg" target="_blank" rel="noopener">Ischigualasto</a>, M. Bustos, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Dique_Ullum,_prov._de_San_Juan,_Argentina.jpg" target="_blank" rel="noopener">Dique de Ullum</a>, Enrique Guardia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Valle_de_Zonda,_San_Juan,_Argentina.jpg" target="_blank" rel="noopener">Valle de Zonda</a>, Odontiveros, <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Cuesta_del_viento_-_panoramio.jpg" target="_blank" rel="noopener">Cuesta del Viento</a>, Elvis Boaventura, <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>.
+        Imágenes redimensionadas.</p>
     </div>
   </footer>
 
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>
