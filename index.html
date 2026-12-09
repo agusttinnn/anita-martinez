@@ -32,7 +32,7 @@
     "@type": "Notary",
     "name": "Escribanía Martínez Torcivia & Asoc.",
     "url": "https://agusttinnn.github.io/anita-martinez/",
-    "logo": "https://agusttinnn.github.io/anita-martinez/img/logo-horizontal.png",
+    "logo": "https://agusttinnn.github.io/anita-martinez/img/sello.png",
     "image": "https://agusttinnn.github.io/anita-martinez/img/og-image.jpg",
     "telephone": "+5492645054911",
     "address": {
@@ -57,8 +57,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <meta name="theme-color" content="#ffffff" />
 </head>
@@ -68,8 +69,9 @@
   <!-- ============ ENCABEZADO ============ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <img class="brand-logo" src="img/logo-horizontal.png" width="876" height="212" alt="Escribanía Martínez Torcivia — Inicio" />
+      <a href="#top" class="brand" aria-label="Escribanía Martínez Torcivia — Inicio">
+        <img class="brand-seal" src="img/sello.png" width="598" height="600" alt="" />
+        <span class="brand-text"><span class="brand-name">Martínez Torcivia</span><span class="brand-sub">Escribanía &amp; Asoc.</span></span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
@@ -442,7 +444,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <img class="footer-logo" src="img/logo-horizontal-blanco.png" width="876" height="212" alt="Escribanía Martínez Torcivia" loading="lazy" />
+        <div class="brand brand-footer">
+          <img class="brand-seal" src="img/sello.png" width="598" height="600" alt="" loading="lazy" />
+          <span class="brand-text"><span class="brand-name">Martínez Torcivia</span><span class="brand-sub">Escribanía &amp; Asoc.</span></span>
+        </div>
         <p class="footer-slogan">Pensar en el futuro, proteger la dignidad.</p>
       </div>
       <nav aria-label="Navegación del pie">

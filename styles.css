@@ -141,8 +141,11 @@ p { margin: 0 0 1em; }
   height: var(--header-h);
 }
 
-.brand { display: block; flex: none; }
-.brand-logo { height: 50px; width: auto; }
+.brand { display: flex; align-items: center; gap: 0.7rem; flex: none; color: var(--ink); text-decoration: none; }
+.brand-seal { height: 56px; width: auto; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font-weight: 700; font-size: 1.15rem; line-height: 1.1; letter-spacing: 0.01em; }
+.brand-sub { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); margin-top: 0.2rem; }
 
 .nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav a {
@@ -505,7 +508,9 @@ p { margin: 0 0 1em; }
 /* ---------- Pie ---------- */
 .site-footer { background: var(--ink); color: #b9b9b9; padding: 3.5rem 0 1.75rem; }
 .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-.footer-logo { height: 56px; width: auto; margin-bottom: 1rem; }
+.brand-footer { margin-bottom: 1rem; color: var(--white); }
+.brand-footer .brand-seal { height: 64px; }
+.brand-footer .brand-sub { color: #b9b9b9; }
 .footer-slogan { margin: 0; color: var(--white); font-weight: 500; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .site-footer a { color: #d0d0d0; text-decoration: none; }
@@ -526,7 +531,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 880px) {
   :root { --header-h: 68px; }
-  .brand-logo { height: 42px; }
+  .brand-seal { height: 46px; }
   .nav-toggle { display: block; }
   .nav {
     position: fixed;
@@ -581,7 +586,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 380px) {
   body { font-size: 1rem; }
   .container { width: min(100% - 2rem, var(--container)); }
-  .brand-logo { height: 36px; }
+  .brand-seal { height: 40px; }
+  .brand-name { font-size: 1rem; }
+  .brand-sub { letter-spacing: 0.12em; }
 
   .eyebrow,
   .section-tag,
