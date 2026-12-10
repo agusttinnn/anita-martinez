@@ -547,7 +547,7 @@ p { margin: 0 0 1em; }
   :root { --header-h: 68px; }
   .brand-seal { height: 46px; }
   .hero-content { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .hero-portrait { order: -1; width: min(150px, 42vw); }
+  .hero-portrait { order: -1; width: min(150px, 42vw); justify-self: center; }
   .nav-toggle { display: block; }
   .nav {
     position: fixed;
